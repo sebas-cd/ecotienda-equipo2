@@ -1,5 +1,6 @@
 import Encabezado from "../../components/Encabezado";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const INTEGRANTES = [
   {
     nombre: "Sebastián Castaño Duque",
@@ -32,7 +33,7 @@ export default function Nosotros() {
             {INTEGRANTES.map(({ nombre, foto, rol }) => (
               <article className="tarjeta" key={nombre}>
                 <div>
-                  <img className="foto-integrante" src={foto} alt={`Ilustración de ${nombre}`} width="120" height="120" />
+                  <img className="foto-integrante" src={`${BASE}${foto}`} alt={`Ilustración de ${nombre}`} width="120" height="120" />
                   <h3>{nombre}</h3>
                   <p>
                     <strong>Rol:</strong> {rol}
