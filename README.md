@@ -50,4 +50,8 @@ El backend está implementado como una API REST monolítica organizada en tres c
 ### Pruebas de la API y Auditoría de Seguridad
 
 - **Pruebas de endpoints:** Se incluye el archivo `api/pruebas.http` con casos de prueba para todos los endpoints CRUD y manejo de errores (`400` y `404`), ejecutable desde VS Code con la extensión **REST Client**.
+<<<<<<< HEAD
 - **Auditoría de dependencias (`npm audit`):** Se ejecutó `npm audit` dentro de `api/` utilizando versiones exactas (`express@4.21.2` y `cors@2.8.5`), verificando **0 vulnerabilidades** críticas, altas o moderadas.
+=======
+- **Auditoría de dependencias (`npm audit`):** Se ejecutó `npm audit` dentro de `api/` utilizando versiones exactas (`express@4.21.2` y `cors@2.8.5`), verificando **0 vulnerabilidades** críticas, altas o moderadas.
+>>>>>>> e6f7a988732b2261c38fe826ccc68d3decc63468
