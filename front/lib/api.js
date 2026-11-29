@@ -6,7 +6,7 @@
 
 // Dirección de la API. Se puede cambiar con la variable de entorno
 // NEXT_PUBLIC_API_URL (archivo .env.local); si no existe, usa localhost:3001.
-const API_URL = process.env.NEXT_PUBLIC_API_URL || '[https://ecotienda-equipo2.onrender.com/](https://ecotienda-equipo2.onrender.com/)';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://ecotienda-equipo2.onrender.com';
 
 // Función interna que hacen todas las demás: llama a la API con fetch,
 // espera la respuesta con await, la convierte de JSON a objeto y revisa errores.
@@ -21,7 +21,7 @@ async function pedir(ruta, opciones = {}) {
   } catch {
     // Si fetch falla aquí es porque la API no respondió (apagada o sin red)
     throw new Error(
-      "No se pudo conectar con la API. Revise que esté encendida con `npm start` en la carpeta api/ (http://localhost:3001)."
+      "No se pudo conectar con la API. Revise que esté encendida con `npm start` en la carpeta api/."
     );
   }
 
