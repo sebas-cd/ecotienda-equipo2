@@ -1,2 +1,8 @@
 node_modules/
 api/datos/*.db
+
+# Frontend (Next.js)
+front/.next/
+front/out/
+front/.env.local
+front/next-env.d.ts
