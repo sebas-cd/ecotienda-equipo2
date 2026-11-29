@@ -6,7 +6,7 @@
 
 // Dirección de la API. Se puede cambiar con la variable de entorno
 // NEXT_PUBLIC_API_URL (archivo .env.local); si no existe, usa localhost:3001.
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://ecotienda-equipo2.onrender.com";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://ecotienda-equipo2.onrender.com/api';
 
 // Función interna que hacen todas las demás: llama a la API con fetch,
 // espera la respuesta con await, la convierte de JSON a objeto y revisa errores.
