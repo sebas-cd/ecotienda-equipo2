@@ -1,0 +1,65 @@
+### 1. Listar todos los productos (200 OK)
+GET http://localhost:3001/api/productos
+
+### 2. Filtrar productos por categoría (200 OK)
+GET http://localhost:3001/api/productos?categoria=solar
+
+### 3. Obtener un producto por ID (200 OK)
+GET http://localhost:3001/api/productos/1
+
+### 4. Obtener un producto inexistente (404 Not Found)
+GET http://localhost:3001/api/productos/9999
+
+### 5. Crear un nuevo producto válido (201 Created)
+POST http://localhost:3001/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Luminaria Vial Solar 60W",
+  "categoria": "solar",
+  "precio": 290000,
+  "potenciaViejo": 120,
+  "potenciaNuevo": 0,
+  "horasDia": 11
+}
+
+### 6. Crear un producto con datos inválidos (400 Bad Request)
+POST http://localhost:3001/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "X",
+  "categoria": "inexistente",
+  "precio": -500
+}
+
+### 7. Modificar un producto existente (200 OK)
+PUT http://localhost:3001/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Bombillo LED 9W Luz Cálida (Actualizado)",
+  "categoria": "iluminacion",
+  "precio": 11500,
+  "potenciaViejo": 60,
+  "potenciaNuevo": 9,
+  "horasDia": 6
+}
+
+### 8. Eliminar un producto (200 OK)
+DELETE http://localhost:3001/api/productos/10
+
+### 9. Registrar un nuevo pedido (201 Created)
+POST http://localhost:3001/api/pedidos
+Content-Type: application/json
+
+{
+  "cliente": "Sebastián Castaño",
+  "productos": [
+    { "id": 1, "nombre": "Bombillo LED 9W Luz Cálida", "precio": 12000 },
+    { "id": 3, "nombre": "Reflector Solar LED 100W Exterior", "precio": 145000 }
+  ]
+}
+
+### 10. Listar todos los pedidos registrados (200 OK)
+GET http://localhost:3001/api/pedidos
