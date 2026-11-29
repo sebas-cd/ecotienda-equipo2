@@ -54,4 +54,3 @@ El backend está implementado como una API REST monolítica organizada en tres c
 - **Auditoría de dependencias (`npm audit`):** Se ejecutó `npm audit` dentro de `api/` utilizando versiones exactas (`express@4.21.2` y `cors@2.8.5`), verificando **0 vulnerabilidades** críticas, altas o moderadas.
 =======
 - **Auditoría de dependencias (`npm audit`):** Se ejecutó `npm audit` dentro de `api/` utilizando versiones exactas (`express@4.21.2` y `cors@2.8.5`), verificando **0 vulnerabilidades** críticas, altas o moderadas.
->>>>>>> e6f7a988732b2261c38fe826ccc68d3decc63468
