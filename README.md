@@ -51,3 +51,82 @@ El backend está implementado como una API REST monolítica organizada en tres c
 
 - **Pruebas de endpoints:** Se incluye el archivo `api/pruebas.http` con casos de prueba para todos los endpoints CRUD y manejo de errores (`400` y `404`), ejecutable desde VS Code con la extensión **REST Client**.
 - **Auditoría de dependencias (`npm audit`):** Se ejecutó `npm audit` dentro de `api/` utilizando versiones exactas (`express@4.21.2` y `cors@2.8.5`), verificando **0 vulnerabilidades** críticas, altas o moderadas.
+
+
+## Frontend (front/)
+
+Frontend construido con **React 19** y **Next.js 16.4.6**, con exportación estática (`output: "export"`): se publica como archivos HTML, CSS y JavaScript, sin servidor de Next.js. Obtiene y envía los datos a la API con `fetch`.
+
+### Requisitos
+
+- Node.js 22 o superior
+- La API encendida en `http://localhost:3001` (ver la sección del backend)
+
+### Instalar y ejecutar
+
+En **otra terminal** (la API debe seguir encendida):
+
+```bash
+cd front
+npm install        # instala next, react y react-dom (solo la primera vez)
+npm run dev        # modo desarrollo: http://localhost:3000
+```
+
+Versión estática:
+
+```bash
+cd front
+npm run build      # genera la carpeta front/out/
+npm start          # sirve front/out/ en http://localhost:3000
+```
+
+Si la API está en otra dirección, crear el archivo `front/.env.local` con:
+
+```
+NEXT_PUBLIC_API_URL=http://localhost:3001/api
+```
+
+### Páginas
+
+| Ruta | Qué hace |
+|---|---|
+| `/` | Inicio de la tienda |
+| `/catalogo` | Productos cargados desde la API, filtros por categoría, buscador, carrito y botón **Confirmar pedido** (POST `/api/pedidos`) |
+| `/admin` | Formulario para crear productos (POST), tabla para borrarlos (DELETE) y lista de pedidos |
+| `/nosotros` | Integrantes del equipo |
+
+Si la API no responde, las páginas muestran un mensaje de error claro.
+
+### Estructura
+
+```
+front/
+├── app/
+│   ├── layout.jsx         # <html>, Bootstrap, fuente y pie de página comunes
+│   ├── globals.css        # estilos de la tienda (Evidencia 2) + estilos nuevos
+│   ├── page.jsx           # /
+│   ├── catalogo/page.jsx  # /catalogo  (useState, useEffect, fetch, POST pedido)
+│   ├── admin/page.jsx     # /admin     (POST y DELETE de productos)
+│   └── nosotros/page.jsx  # /nosotros
+├── components/
+│   ├── Encabezado.jsx     # título, subtítulo y menú (props)
+│   ├── TarjetaProducto.jsx# un producto (props: producto, onAgregar)
+│   ├── Filtros.jsx        # categorías y buscador (props)
+│   ├── Carrito.jsx        # carrito, totales y confirmar pedido (props)
+│   └── Pie.jsx            # pie de página
+├── lib/
+│   ├── api.js             # todas las llamadas a la API (export / import)
+│   └── formatos.js        # formato de pesos, categorías y CO2
+├── public/img/            # imágenes del equipo
+├── next.config.mjs        # output: "export"
+└── package.json           # next 16.4.6 fijado sin ^
+```
+
+### Seguridad de las dependencias
+
+En octubre de 2026 se publicaron vulnerabilidades críticas en Next.js, corregidas desde la versión 16.4.1.
+
+- El proyecto se creó con `next@16.4.3`, la versión de la clase. Al ejecutar `npm audit` en `front/` apareció **1 vulnerabilidad moderada** en `next`.
+- Se actualizó con `npm install --save-exact next@16.4.6`, la última versión estable con los parches. La versión quedó fijada **sin `^`** en `front/package.json`.
+- Resultado: `npm audit` muestra **found 0 vulnerabilities** en `front/` y en `api/`.
+- No se usan Server Actions ni `use cache`: con la exportación estática el frontend no los necesita.
